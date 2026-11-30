@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Cutie pie — April 21, 2027</title>
+  <style>
+    :root {
+      --bg-top: #fce1eb;
+      --bg-mid: #fad2e0;
+      --bg-bot: #f4b9ce;
+      --surface: rgba(255, 246, 249, 0.92);
+      --text: #2a0818;
+      --muted: #6e2b48;
+      --rose: #c21e56;
+      --rose-dark: #a61748;
+      --border: rgba(194, 30, 86, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      margin: 0;
+    }
+    .hearts-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .heart-float {
+      position: absolute; top: 0;
+      animation: heartFloat var(--dur, 14s) linear infinite;
+    }
+    @keyframes heartFloat {
+      0% { transform: translateY(108vh) translateX(0) scale(0.85); opacity: 0; }
+      15% { opacity: var(--op, 0.45); }
+      85% { opacity: var(--op, 0.45); }
+      100% { transform: translateY(-14vh) translateX(18px) scale(1); opacity: 0; }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.05, 0.96) rotate(2deg); }
+    }
+    .container { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(252, 225, 235, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 14px 24px; max-width: 1120px; margin: 0 auto;
+    }
+    .brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; color: var(--text); text-decoration: none; white-space: nowrap; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+    nav a:hover { color: var(--rose); }
+    .threshold {
+      position: fixed; inset: 0; z-index: 50;
+      background: radial-gradient(circle at 50% 35%, #ffeaf1 0%, #fad2e0 55%, #f3afc7 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      transition: opacity 550ms ease, visibility 550ms ease;
+    }
+    .threshold.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .threshold-inner { max-width: 560px; }
+    .meta-line {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      font-size: 0.78rem; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      margin-bottom: 12px;
+    }
+    .hero { padding: 80px 0 48px; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.08; text-wrap: balance; margin-bottom: 20px; }
+    .hero p { max-width: 62ch; color: #5e243e; font-size: 1.05rem; margin-bottom: 28px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    .stat-cell { padding: 24px 18px; border-right: 1px solid var(--border); }
+    .stat-cell:last-child { border-right: none; }
+    .stat-val { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.2rem; color: var(--rose); font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+    .stat-ctx { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .section-title { font-size: clamp(1.9rem, 3.2vw, 2.75rem); margin-bottom: 12px; }
+    .section-lead { color: #5e243e; max-width: 58ch; margin-bottom: 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .memory-card, .letter-card, .gift-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+      box-shadow: 0 10px 26px rgba(155, 27, 76, 0.08);
+    }
+    .memory-card h3, .letter-card h3, .gift-card h3 { font-size: 1.55rem; margin-bottom: 10px; }
+    .memory-cap { color: var(--rose); font-size: 0.92rem; font-weight: 500; margin-bottom: 10px; }
+    .memory-ref, .letter-sub, .gift-teaser { color: #5e243e; font-size: 0.95rem; }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+    .letter-body { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); max-width: 65ch; }
+    .letter-body p { margin: 0 0 16px; color: #3b0f23; }
+    .salutation { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; color: var(--rose); }
+    .closing { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; color: var(--rose); margin-top: 24px; }
+    .gift-reveal { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .gift-reveal h4 { font-size: 1.35rem; color: var(--rose); margin-bottom: 8px; }
+    .redeem { font-size: 0.8rem; color: var(--muted); font-family: ui-monospace, monospace; margin-top: 10px; }
+    .btn-rose {
+      background: var(--rose); color: #ffffff; border: none; border-radius: 8px;
+      padding: 11px 22px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-rose:hover { background: var(--rose-dark); }
+    .btn-outline {
+      background: #ffffff; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 20px; font-weight: 500; font-size: 0.88rem; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+    .wish-box {
+      position: relative; text-align: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 56px 24px; overflow: hidden;
+    }
+    .cake { display: inline-flex; flex-direction: column; align-items: center; margin: 26px 0; }
+    .candles { display: flex; gap: 20px; align-items: flex-end; }
+    .candle { display: flex; flex-direction: column; align-items: center; }
+    .flame {
+      width: 14px; height: 26px; border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(to top, #ea580c, #f59e0b, #fef08a);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.75);
+      animation: flameFlicker 2.2s ease-in-out infinite;
+    }
+    .flame.out { opacity: 0; transform: scale(0.2); animation: none; transition: all 300ms ease; }
+    .wick { width: 2px; height: 8px; background: #4a1930; }
+    .c-stick { width: 10px; height: 34px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #fff1f5, #ec4899); }
+    .tier-top { width: 150px; height: 54px; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #f472b6, #db2777); border-top: 8px solid #fff5f8; }
+    .tier-bot { width: 210px; height: 68px; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #fb7185, #be185d); border-top: 8px solid #ffe4ee; }
+    .stand { width: 240px; height: 10px; border-radius: 99px; background: #ffffff; border: 1px solid var(--border); }
+    footer { position: relative; z-index: 2; padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+  <div class="threshold" id="threshold">
+    <div class="threshold-inner">
+      <div class="meta-line" style="justify-content:center;">
+        <span>Midnight Edition · 2026</span>
+        <span>·</span>
+        <span>April 21, 2027</span>
+      </div>
+      <h1 style="font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:16px;">For Cutie pie,<br/>saved with all my heart.</h1>
+      <p style="color:#5e243e;margin-bottom:28px;">Take a slow breath. Everything inside was written for you by Pumpkinn.</p>
+      <button type="button" class="btn-rose" onclick="enterKeepsake()">Open Your Keepsake</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-bar">
+      <a href="#prologue" class="brand">For Cutie pie</a>
+      <nav>
+        <a href="#prologue">Prologue</a>
+        <a href="#memories">Memories</a>
+        <a href="#letters">Letters</a>
+        <a href="#gifts">Gifts</a>
+        <a href="#wish">Cake &amp; Wish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="prologue">
+      <div class="meta-line">
+        <span>Chapter 01</span><span aria-hidden="true">·</span>
+        <span>April 21, 2027</span><span aria-hidden="true">·</span>
+        <span>From Pumpkinn</span>
+      </div>
+      <h1>To the one who turned ordinary hours into my favorite memories.</h1>
+      <p>Some people pass through a year like weather. You became the whole climate—every late-night drive, every quiet coffee, every unspoken reassurance when the room felt too heavy. Tonight belongs entirely to you.</p>
+      <a href="#letters" class="btn-rose" style="display:inline-block;text-decoration:none;">Begin the Letters</a>
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <div class="stat-val">365</div>
+          <div class="stat-label">Days of Quiet Magic</div>
+          <div class="stat-ctx">Since your last birthday candle</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val">1,420</div>
+          <div class="stat-label">Midnight Voice Notes</div>
+          <div class="stat-ctx">From 11 PM thoughts to 2 AM laughs</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val">47</div>
+          <div class="stat-label">Shared Corner Tables</div>
+          <div class="stat-ctx">Two oat cortados &amp; an open notebook</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val">01</div>
+          <div class="stat-label">Unchanging Promise</div>
+          <div class="stat-ctx">Always in your corner, every season</div>
+        </div></div>
+    </section>
+
+    <section id="memories">
+      <div class="meta-line"><span>Chapter 02</span><span aria-hidden="true">·</span><span>Captured Hours</span></div>
+      <h2 class="section-title">Moments worth keeping</h2>
+      <p class="section-lead">Three anchors from this past year that still feel warm every time I replay them.</p>
+      <div class="grid-3">
+        <article class="memory-card">
+          <div class="meta-line">
+            <span>Fig. 01</span>
+            <span aria-hidden="true">·</span>
+            <span>August 14, 2026</span>
+            <span aria-hidden="true">·</span>
+            <span>North Pier at Dusk</span>
+          </div>
+          <h3>The Salt Air &amp; Amber Horizon</h3>
+          <p class="memory-cap">When we stayed past sunset just to watch the water turn indigo.</p>
+          <p class="memory-ref">Neither of us checked the clock for three hours. You talked about where you hoped you would be in five years, and I remember thinking how effortless it felt just listening to you dream out loud.</p>
+        </article>
+        <article class="memory-card">
+          <div class="meta-line">
+            <span>Fig. 02</span>
+            <span aria-hidden="true">·</span>
+            <span>October 03, 2026</span>
+            <span aria-hidden="true">·</span>
+            <span>The Corner Table</span>
+          </div>
+          <h3>Two Cups After Ten PM</h3>
+          <p class="memory-cap">Chamomile stems, 35mm film rolls, and pages we filled with honest things.</p>
+          <p class="memory-ref">Every time life got loud, sitting across from you at a dimly lit table made the static disappear. You still write down the small sentences other people overlook—and it is one of my favorite things about you.</p>
+        </article>
+        <article class="memory-card">
+          <div class="meta-line">
+            <span>Fig. 03</span>
+            <span aria-hidden="true">·</span>
+            <span>May 19, 2026</span>
+            <span aria-hidden="true">·</span>
+            <span>Highway 1 Overlook</span>
+          </div>
+          <h3>The Rainstorm Detour</h3>
+          <p class="memory-cap">A missed exit that turned into an hour of singing with the wipers on high.</p>
+          <p class="memory-ref">We had nowhere urgent to be and half a tank of gas. Most people would have called it an inconvenience; with you, even getting lost felt like a scene someone would want to keep forever.</p>
+        </article></div>
+    </section>
+
+    <section id="letters">
+      <div class="meta-line"><span>Chapter 03</span><span aria-hidden="true">·</span><span>Long Notes</span></div>
+      <h2 class="section-title">Three sealed letters</h2>
+      <p class="section-lead">Break each seal at your own pace. Every word was written without rushing.</p>
+      <div class="stack">
+        <article class="letter-card" data-letter="0">
+          <div class="meta-line">
+            <span>Letter 01</span>
+            <span aria-hidden="true">·</span>
+            <span>3 min read</span>
+          </div>
+          <h3>What I Never Say Fast Enough</h3>
+          <p class="letter-sub">On the quiet way you steady everyone around you</p>
+          <button type="button" class="btn-outline toggle-letter" onclick="toggleLetter(0, this)">Break the Wax Seal</button>
+          <div class="letter-body" id="letter-body-0" hidden>
+            <p class="salutation">Dearest Cutie pie,</p>
+            <p>People often praise the loud kinds of loyalty—the dramatic gestures that announce themselves from across the room. What I love most about you is the exact opposite: the attentive, unhurried care you bring into small spaces. You notice when someone’s shoulders drop half an inch. You remember the exact song someone hummed in passing three weeks ago.</p><p>Through every twist of this past year, having you as my best friend has felt like carrying a warm lantern into unpredictable weather. Even on days when we barely had ten minutes to talk, your voice alone reminded me how to breathe slower and care more honestly.</p><p>I hope you never shrink your tenderness to fit colder rooms. The way you love your friends, your work, and the small details of an ordinary Tuesday is rare—and I feel endlessly lucky to witness it up close.I love youu so much.</p>
+            <p class="closing">With all my heart, Pumpkinn</p>
+          </div>
+        </article>
+        <article class="letter-card" data-letter="1">
+          <div class="meta-line">
+            <span>Letter 02</span>
+            <span aria-hidden="true">·</span>
+            <span>2 min read</span>
+          </div>
+          <h3>For the Versions of You Still Ahead</h3>
+          <p class="letter-sub">A note for the mornings when you doubt your own pace</p>
+          <button type="button" class="btn-outline toggle-letter" onclick="toggleLetter(1, this)">Break the Wax Seal</button>
+          <div class="letter-body" id="letter-body-1" hidden>
+            <p class="salutation">My favorite person,</p>
+            <p>If there is one thing I wish I could hand you inside an envelope today, it is permission to trust your own timing. You have spent so much energy showing up for everyone else’s milestones that you sometimes forget how far you have already walked.</p><p>Look at the person you were two birthdays ago, and look at the steadiness you carry now. You kept your softness even after hard seasons. You stayed curious. You stayed kind without becoming careless with your own heart.</p><p>Wherever this next year carries you—new cities, late flights, brave decisions—I am cheering from the front row, always ready with cold brew, bad jokes, and an honest ear.</p>
+            <p class="closing">Always yours in friendship &amp; more, Julian</p>
+          </div>
+        </article>
+        <article class="letter-card" data-letter="2">
+          <div class="meta-line">
+            <span>Letter 03</span>
+            <span aria-hidden="true">·</span>
+            <span>2 min read</span>
+          </div>
+          <h3>Midnight &amp; Everything Unsaid</h3>
+          <p class="letter-sub">The small confession tucked at the bottom of the stack</p>
+          <button type="button" class="btn-outline toggle-letter" onclick="toggleLetter(2, this)">Break the Wax Seal</button>
+          <div class="letter-body" id="letter-body-2" hidden>
+            <p class="salutation">Hey bestie,</p>
+            <p>Somewhere along the way, &quot;best friend&quot; started feeling a little too small for how much space you hold in my life. You are my first thought when good news lands, my calmest call when the night feels endless, and the only person I never have to edit myself around.</p><p>Thank you for every shared coat in November wind, every honest conversation on empty streets, and every moment you made me feel completely understood without a single wasted word.</p><p>Happy birthday. Take all the time you want tonight—the candle is yours, the year is yours, and I am right here.</p>
+            <p class="closing">Forever grateful for you, Julian</p>
+          </div>
+        </article></div>
+    </section>
+
+    <section id="gifts">
+      <div class="meta-line"><span>Chapter 04</span><span aria-hidden="true">·</span><span>The Keepsake Vault</span></div>
+      <h2 class="section-title">Gifts waiting for you</h2>
+      <p class="section-lead">Unwrap each one below—some are tangible, some are promises for the year ahead.</p>
+      <div class="grid-3">
+        <article class="gift-card" data-gift="0">
+          <div class="meta-line">
+            <span>Gift 01</span>
+            <span aria-hidden="true">·</span>
+            <span>Shared Escape</span>
+          </div>
+          <h3>The Midnight Coastal Drive</h3>
+          <p class="gift-teaser">Wrapped in dark velvet — reserved for any Friday you choose.</p>
+          <button type="button" class="btn-rose" onclick="unwrapGift(0, this)">Unwrap Gift</button>
+          <div class="gift-reveal" id="gift-reveal-0" hidden>
+            <h4>Weekend Escape &amp; Late Dinner by the Water</h4>
+            <p>No alarms, no itineraries, and your favorite playlist queued from mile one. Pick any weekend this season and everything—the drive, the seaside table, and the midnight gelato stop—is already taken care of.</p>
+            <div class="redeem">Valid whenever you say the word · No expiration</div>
+          </div>
+        </article>
+        <article class="gift-card" data-gift="1">
+          <div class="meta-line">
+            <span>Gift 02</span>
+            <span aria-hidden="true">·</span>
+            <span>Analog Memory</span>
+          </div>
+          <h3>The 35mm Keepsake Box</h3>
+          <p class="gift-teaser">A small tactile parcel waiting on your doorstep this week.</p>
+          <button type="button" class="btn-rose" onclick="unwrapGift(1, this)">Unwrap Gift</button>
+          <div class="gift-reveal" id="gift-reveal-1" hidden>
+            <h4>A Loaded Rangefinder Roll &amp; Brass Frame</h4>
+            <p>A fresh roll of Kodak Portra 400 and a hand-finished print from our August pier walk—so the moments we keep talking about finally live somewhere outside our camera rolls.</p>
+            <div class="redeem">Delivered in person at your birthday dinner</div>
+          </div>
+        </article>
+        <article class="gift-card" data-gift="2">
+          <div class="meta-line">
+            <span>Gift 03</span>
+            <span aria-hidden="true">·</span>
+            <span>Personal Vow</span>
+          </div>
+          <h3>The Unconditional Call Pass</h3>
+          <p class="gift-teaser">One sealed card for the nights when words feel hard to find.</p>
+          <button type="button" class="btn-rose" onclick="unwrapGift(2, this)">Unwrap Gift</button>
+          <div class="gift-reveal" id="gift-reveal-2" hidden>
+            <h4>3 AM Pick-Up, Zero Questions Asked</h4>
+            <p>Whether it is a 2 AM laugh, a sudden craving for warm pastries, or a quiet drive because the city feels too loud—this card is my standing promise that you never have to carry a night alone.</p>
+            <div class="redeem">Active 365 nights a year · Ring once</div>
+          </div>
+        </article></div>
+    </section>
+
+    <section id="wish" style="border-bottom:none;">
+      <div class="wish-box">
+        <div class="meta-line" style="justify-content:center;"><span>Chapter 05</span><span aria-hidden="true">·</span><span>Cake &amp; Wish</span></div>
+        <h2 class="section-title">Make a wish, Cutie pie</h2>
+        <div class="cake">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div><div class="wick"></div><div class="c-stick"></div></div>
+            <div class="candle"><div class="flame"></div><div class="wick"></div><div class="c-stick"></div></div>
+            <div class="candle"><div class="flame"></div><div class="wick"></div><div class="c-stick"></div></div>
+          </div>
+          <div class="tier-top"></div>
+          <div class="tier-bot"></div>
+          <div class="stand"></div>
+        </div>
+        <div>
+          <button type="button" class="btn-rose" id="wish-btn" onclick="blowCandle()">Make a Wish &amp; Blow Out Candles</button>
+        </div>
+        <div id="wish-toast" hidden style="margin-top:28px;max-width:56ch;margin-left:auto;margin-right:auto;">
+          <p class="serif" style="font-size:1.6rem;color:var(--rose);margin-bottom:10px;">Happy Birthday, Cutie pie!</p>
+          <p style="color:var(--text);">May this new year bring you rooms where you feel completely known, mornings that start unhurried, and every quiet dream you have kept folded in your coat pocket.</p>
+          <p class="closing" style="margin-top:14px;">— Pumpkinn</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted for Cutie pie · April 21, 2027
+  </footer>
+
+  <script>
+    (function spawnHearts() {
+      var layer = document.getElementById('hearts-layer');
+      if (!layer) return;
+      var colors = ['#e11d48', '#ec4899', '#f43f5e', '#db2777', '#fb7185', '#fff0f5'];
+      for (var i = 0; i < 18; i++) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', colors[i % colors.length]);
+        svg.className.baseVal = 'heart-float';
+        var sz = 14 + (i % 5) * 4;
+        svg.style.width = sz + 'px';
+        svg.style.height = sz + 'px';
+        svg.style.left = ((i * 5.5 + 3) % 95) + '%';
+        svg.style.animationDelay = '-' + (i * 1.1) + 's';
+        svg.style.setProperty('--dur', (11 + (i % 6) * 1.4) + 's');
+        svg.style.setProperty('--op', (0.28 + (i % 4) * 0.08).toFixed(2));
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+        svg.appendChild(path);
+        layer.appendChild(svg);
+      }
+    })();
+
+    function enterKeepsake() {
+      var el = document.getElementById('threshold');
+      if (el) el.classList.add('hidden');
+    }
+    function toggleLetter(idx, btn) {
+      var body = document.getElementById('letter-body-' + idx);
+      if (!body) return;
+      var isHidden = body.hasAttribute('hidden');
+      if (isHidden) {
+        body.removeAttribute('hidden');
+        btn.textContent = 'Fold Letter';
+      } else {
+        body.setAttribute('hidden', '');
+        btn.textContent = 'Break the Wax Seal';
+      }
+    }
+    function unwrapGift(idx, btn) {
+      var box = document.getElementById('gift-reveal-' + idx);
+      if (!box) return;
+      box.removeAttribute('hidden');
+      btn.style.display = 'none';
+    }
+    function blowCandle() {
+      document.querySelectorAll('.flame').forEach(function(f) { f.classList.add('out'); });
+      var toast = document.getElementById('wish-toast');
+      var btn = document.getElementById('wish-btn');
+      if (toast) toast.removeAttribute('hidden');
+      if (btn) {
+        btn.textContent = 'Relight Candles';
+        btn.onclick = relightCandle;
+      }
+    }
+    function relightCandle() {
+      document.querySelectorAll('.flame').forEach(function(f) { f.classList.remove('out'); });
+      var toast = document.getElementById('wish-toast');
+      var btn = document.getElementById('wish-btn');
+      if (toast) toast.setAttribute('hidden', '');
+      if (btn) {
+        btn.textContent = 'Make a Wish & Blow Out Candles';
+        btn.onclick = blowCandle;
+      }
+    }
+  </script>
+</body>
+</html>
